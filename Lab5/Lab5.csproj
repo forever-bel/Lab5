@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{DE6A443A-37C3-498D-90D7-B8B7A691D75C}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Lab5</RootNamespace>
+    <AssemblyName>Lab5</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Character\CharacterClass.cs" />
+    <Compile Include="Character\PlayableCharacter.cs" />
+    <Compile Include="Companions\AttackStrategy.cs" />
+    <Compile Include="Companions\Companion.cs" />
+    <Compile Include="Companions\MeleeAttackStrategy.cs" />
+    <Compile Include="Companions\RangedAttackStrategy.cs" />
+    <Compile Include="DamageHandlers\AbstractDamageHandler.cs" />
+    <Compile Include="DamageHandlers\BarrierDamageHandler.cs" />
+    <Compile Include="DamageHandlers\BuffDebuffDamageHandler.cs" />
+    <Compile Include="DamageHandlers\DamageHandler.cs" />
+    <Compile Include="DamageHandlers\InvulnerabilityDamageHandler.cs" />
+    <Compile Include="DataBase\PlayerProfile.cs" />
+    <Compile Include="DataBase\PlayerProfileCacheRepository.cs" />
+    <Compile Include="DataBase\PlayerProfileDBRepository.cs" />
+    <Compile Include="DataBase\PlayerProfileRepository.cs" />
+    <Compile Include="Enemies\BaseEnemyDecorator.cs" />
+    <Compile Include="Enemies\Dragon.cs" />
+    <Compile Include="Enemies\Enemy.cs" />
+    <Compile Include="Enemies\Goblin.cs" />
+    <Compile Include="Enemies\LegendaryEnemyDecorator.cs" />
+    <Compile Include="Enemies\WeaponToEnemyAdapter.cs" />
+    <Compile Include="Enemies\WindfuryEnemyDecorator.cs" />
+    <Compile Include="Equipment\Armor\Armor.cs" />
+    <Compile Include="Equipment\Armor\HeavyArmor.cs" />
+    <Compile Include="Equipment\Armor\LightArmor.cs" />
+    <Compile Include="Equipment\Armor\Robe.cs" />
+    <Compile Include="Equipment\EquipmentChest.cs" />
+    <Compile Include="Equipment\MagicalEquipmentChest.cs" />
+    <Compile Include="Equipment\ThiefEquipmentChest.cs" />
+    <Compile Include="Equipment\WarriorEquipmentChest.cs" />
+    <Compile Include="Equipment\WeaponEquipmentFacade.cs" />
+    <Compile Include="Equipment\Weapon\Bow.cs" />
+    <Compile Include="Equipment\Weapon\Staff.cs" />
+    <Compile Include="Equipment\Weapon\Sword.cs" />
+    <Compile Include="Equipment\Weapon\Weapon.cs" />
+    <Compile Include="Events\GameConsoleEventListener.cs" />
+    <Compile Include="Events\GameEvent.cs" />
+    <Compile Include="Events\GameEventListener.cs" />
+    <Compile Include="Events\GameEventPublisher.cs" />
+    <Compile Include="Events\GameUpdaterEventListener.cs" />
+    <Compile Include="GameLogger.cs" />
+    <Compile Include="Locations\DragonBarrow.cs" />
+    <Compile Include="Locations\Forest.cs" />
+    <Compile Include="Locations\HauntedManor.cs" />
+    <Compile Include="Locations\Location.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
